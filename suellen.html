@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Suelen</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #1a001a 0%, #000000 100%); /* Fundo roxo bem escuro */
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Container Principal */
+        .flower-wrapper {
+            position: relative;
+            width: 200px;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Alinha o topo da flor */
+            margin-top: 50px;
+        }
+
+        /* O Caule */
+        .stem {
+            position: absolute;
+            bottom: 0;
+            width: 6px;
+            height: 200px; /* Caule mais longo */
+            background: linear-gradient(to top, #003300, #2e8b57);
+            border-radius: 10px;
+            z-index: 1;
+        }
+
+        /* As Folhas */
+        .leaf {
+            position: absolute;
+            width: 50px;
+            height: 30px;
+            background: #2e8b57;
+            border-radius: 0 50% 0 50%;
+            z-index: 2;
+            opacity: 0;
+            animation: grow-leaf 2s 1s forwards;
+        }
+
+        .leaf.left {
+            bottom: 80px;
+            left: 50%;
+            margin-left: -50px;
+            transform: rotate(-20deg);
+        }
+
+        .leaf.right {
+            bottom: 120px;
+            left: 50%;
+            transform: rotate(200deg); /* Espelhado */
+        }
+
+        /* Centro da Flor (Ponto de origem) */
+        .flower-center {
+            position: absolute;
+            top: 50px; /* Posição da cabeça da flor */
+            width: 20px;
+            height: 20px;
+            background: #ffdb4d;
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 0 10px #ffdb4d;
+            transform: scale(0);
+            animation: appear-center 1s forwards;
+        }
+
+        /* As Pétalas */
+        .petal {
+            position: absolute;
+            top: 60px; /* Encaixa no centro */
+            left: 50%;
+            width: 40px;
+            height: 90px;
+            background: linear-gradient(to top, #4b0082, #da70d6); /* Degradê Roxo */
+            border-radius: 50% 50% 0 50%;
+            transform-origin: bottom center; /* Cresce a partir de baixo */
+            margin-left: -20px; /* Centraliza a pétala horizontalmente */
+            margin-top: -90px; /* Sobe a pétala para o topo ser a ponta */
+            z-index: 5;
+            box-shadow: 0 0 5px rgba(138, 43, 226, 0.5);
+            opacity: 0;
+        }
+
+        /* Animação de cada pétala (Rotação fixa, escala anima) */
+        .p1 { transform: rotate(0deg) scale(0); animation: bloom 2s 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .p2 { transform: rotate(45deg) scale(0); animation: bloom 2s 1.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .p3 { transform: rotate(90deg) scale(0); animation: bloom 2s 1.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .p4 { transform: rotate(135deg) scale(0); animation: bloom 2s 2.1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .p5 { transform: rotate(180deg) scale(0); animation: bloom 2s 2.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .p6 { transform: rotate(225deg) scale(0); animation: bloom 2s 2.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .p7 { transform: rotate(270deg) scale(0); animation: bloom 2s 2.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .p8 { transform: rotate(315deg) scale(0); animation: bloom 2s 2.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        /* Keyframes */
+        @keyframes grow-leaf {
+            from { transform: scale(0); opacity: 0; }
+            to { opacity: 1; } /* Mantém a rotação original definida na classe */
+        }
+
+        /* Correção: keyframes específicos para manter a rotação */
+        @keyframes bloom {
+            to { opacity: 1; transform: rotate(var(--r)) scale(1); }
+        }
+        /* Definindo a rotação final na variável para a animação funcionar suave */
+        .p1 { --r: 0deg; } .p2 { --r: 45deg; } .p3 { --r: 90deg; } .p4 { --r: 135deg; }
+        .p5 { --r: 180deg; } .p6 { --r: 225deg; } .p7 { --r: 270deg; } .p8 { --r: 315deg; }
+
+
+        @keyframes appear-center {
+            to { transform: scale(1); }
+        }
+
+        /* Texto */
+        .text-container {
+            position: absolute;
+            bottom: 15%;
+            text-align: center;
+            width: 100%;
+            z-index: 20;
+        }
+
+        .name {
+            font-size: 5rem;
+            color: #fff;
+            /* Brilho Roxo */
+            text-shadow: 0 0 10px #bf00ff, 0 0 20px #bf00ff, 0 0 40px #bf00ff; 
+            opacity: 0;
+            transform: translateY(30px);
+            animation: text-reveal 2s 4.5s forwards;
+        }
+
+        .sub-text {
+            font-size: 1.5rem;
+            color: #e0b0ff; /* Lilás claro */
+            margin-top: 10px;
+            opacity: 0;
+            animation: text-reveal 2s 5.5s forwards;
+            font-family: sans-serif;
+            letter-spacing: 1px;
+        }
+
+        @keyframes text-reveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Chuva de Corações */
+        .heart {
+            position: absolute;
+            color: #d896ff; /* Corações lilás */
+            top: -20px;
+            animation: fall linear forwards;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flower-wrapper">
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+        
+        <div class="flower-center"></div>
+        
+        <!-- Pétalas Roxas -->
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+        <div class="petal p7"></div>
+        <div class="petal p8"></div>
+    </div>
+
+    <div class="text-container">
+        <div class="name">Suelen</div>
+        <div class="sub-text">Você é minha flor favorita ♡</div>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 15 + 10 + 'px';
+            heart.style.fontSize = size;
+            const duration = Math.random() * 3 + 3 + 's';
+            heart.style.animationDuration = duration;
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 200);
+    </script>
+</body>
+</html>
